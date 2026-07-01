@@ -6,6 +6,7 @@ function Nav() {
     <nav className={styles.nav}>
       <NavLink
         to="/"
+        end
         className={({ isActive }) => (isActive ? styles.active : styles.link)}
       >
         Garage

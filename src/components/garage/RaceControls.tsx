@@ -26,7 +26,7 @@ function RaceControls({
       <Button onClick={onReset} disabled={!isRacing && !raceFinished}>
         Reset
       </Button>
-      <Button variant="success" onClick={onGenerate} disabled={isRacing || generating}>
+      <Button variant="success" onClick={onGenerate} disabled={isRacing || raceFinished || generating}>
         {generating ? 'Generating...' : 'Generate Cars'}
       </Button>
     </div>

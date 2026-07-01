@@ -65,6 +65,8 @@ export function useRace() {
       });
 
       await Promise.allSettled(racePromises);
+      // race is over, allow reset
+      dispatch(setRacing(false));
     },
     [dispatch],
   );

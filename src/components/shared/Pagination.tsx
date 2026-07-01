@@ -6,14 +6,15 @@ interface PaginationProps {
   totalItems: number;
   itemsPerPage: number;
   onPageChange: (page: number) => void;
+  disabled?: boolean;
 }
 
-function Pagination({ currentPage, totalItems, itemsPerPage, onPageChange }: PaginationProps) {
+function Pagination({ currentPage, totalItems, itemsPerPage, onPageChange, disabled = false }: PaginationProps) {
   const totalPages = Math.max(1, Math.ceil(totalItems / itemsPerPage));
 
   return (
     <div className={styles.pagination}>
-      <Button size="sm" disabled={currentPage <= 1} onClick={() => onPageChange(currentPage - 1)}>
+      <Button size="sm" disabled={disabled || currentPage <= 1} onClick={() => onPageChange(currentPage - 1)}>
         Prev
       </Button>
       <span className={styles.info}>
@@ -21,7 +22,7 @@ function Pagination({ currentPage, totalItems, itemsPerPage, onPageChange }: Pag
       </span>
       <Button
         size="sm"
-        disabled={currentPage >= totalPages}
+        disabled={disabled || currentPage >= totalPages}
         onClick={() => onPageChange(currentPage + 1)}
       >
         Next

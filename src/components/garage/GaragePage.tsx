@@ -13,13 +13,15 @@ import styles from './GaragePage.module.css';
 function GaragePage() {
   const dispatch = useAppDispatch();
   const { cars, totalCount, currentPage, loading } = useAppSelector((s) => s.garage);
-  const { isRacing, winner } = useAppSelector((s) => s.race);
+  const { isRacing, winner, engineStates } = useAppSelector((s) => s.race);
   const [generating, setGenerating] = useState(false);
   const { startRace, resetAllCars, registerAnimation, unregisterAnimation } = useRace();
 
   useEffect(() => {
     dispatch(fetchGarage(currentPage));
-  }, [dispatch, currentPage]);
+    // only fetch on mount/remount — pagination handles subsequent fetches
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dispatch]);
 
   const handleRace = useCallback(() => {
     startRace(cars);
@@ -43,11 +45,12 @@ function GaragePage() {
     [dispatch, isRacing],
   );
 
-  const raceFinished = !isRacing && winner !== null;
+  const hasEngineActivity = Object.keys(engineStates).length > 0;
+  const raceFinished = !isRacing && (winner !== null || hasEngineActivity);
 
   return (
     <div>
-      <CarForm disabled={isRacing} />
+      <CarForm disabled={isRacing || raceFinished} />
       <RaceControls
         onRace={handleRace}
         onReset={handleReset}
@@ -81,6 +84,7 @@ function GaragePage() {
         totalItems={totalCount}
         itemsPerPage={CARS_PER_PAGE}
         onPageChange={handlePageChange}
+        disabled={isRacing || raceFinished}
       />
 
       <WinnerBanner />
